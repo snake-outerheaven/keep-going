@@ -36,5 +36,5 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("fib(%d) = %d", n, fib(n))
+	fmt.Printf("fib(%d) = %d\n", n, fib(n))
 }
