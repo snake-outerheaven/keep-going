@@ -10,16 +10,23 @@ import (
 )
 
 func main() {
-	target := rand.IntN(100) + 1        // random num 1-100
-	reader := bufio.NewReader(os.Stdin) // create reader for stdin, very java-like
+	target := rand.IntN(100) + 1 // random num 1-100
+	scanner := bufio.NewScanner(os.Stdin)
 	attempts := 0
 
 	fmt.Println("Guess a number between 1 and 100!")
 
 	for {
 		fmt.Print("Your guess: ")
-		input, _ := reader.ReadString('\n')
-		input = strings.TrimSpace(input)
+		if !scanner.Scan() {
+			if err := scanner.Err(); err != nil {
+				fmt.Fprintln(os.Stderr, "error reading input:", err)
+				os.Exit(1)
+			}
+			fmt.Println()
+			return
+		}
+		input := strings.TrimSpace(scanner.Text())
 
 		guess, err := strconv.Atoi(input)
 
