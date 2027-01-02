@@ -2,10 +2,9 @@ package main
 
 import (
 	"bufio" // buffered input output library
-	"fmt" // fmt
+	"fmt"   // fmt
 	"os"
 )
-
 
 func main() {
 	counts := make(map[string]int)
